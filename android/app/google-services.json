@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "890159727393",
+    "project_id": "must-watch-f3330",
+    "storage_bucket": "must-watch-f3330.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:890159727393:android:941994ef6ed2a9c634b460",
+        "android_client_info": {
+          "package_name": "com.example.what_to_watch"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAi7MiZb4YX-uPzuEEsjFtssPQh4oRIbOg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

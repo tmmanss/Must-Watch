@@ -1,0 +1,8 @@
+import '../../data/models/tv_model/tv_model.dart';
+
+abstract class TvRepository {
+  Future<List<TvModel>> getPopularTv();
+  Future<List<TvModel>> getTrendingTv();
+  Future<List<TvModel>> getTopRatedTv();
+
+}
