@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:provider/provider.dart';
+import 'package:what_to_watch/domain/entities/media_detail.dart';
 import 'package:what_to_watch/domain/entities/watch_item.dart';
+
 import 'package:what_to_watch/domain/repositories/movie_repository.dart';
 import 'package:what_to_watch/presentation/viewmodels/movie_viewmodel.dart';
 import 'package:what_to_watch/presentation/viewmodels/watchlist_viewmodel.dart';
@@ -96,6 +98,13 @@ class MockMovieRepository implements MovieRepository {
 
   @override
   Future<List<MovieModel>> searchMovies(String query) async => [];
+
+  @override
+  Future<MediaDetail> getMovieDetail(int id) async => const MediaDetail(
+        id: 0,
+        title: 'Mock Movie',
+        mediaType: 'movie',
+      );
 }
 
 // Tracking mock for fetchAll test

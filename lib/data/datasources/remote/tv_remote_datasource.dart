@@ -33,4 +33,11 @@ class TvRemoteDataSource extends BaseRemoteDataSource {
           .toList();
     });
   }
+
+  Future<Map<String, dynamic>> getTvDetail(int id) async {
+    return safeCall(() async {
+      final res = await dio.get('/tv/$id');
+      return res.data as Map<String, dynamic>;
+    });
+  }
 }

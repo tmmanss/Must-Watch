@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import '../../core/router/route_names.dart';
 import '../../domain/entities/watch_item.dart';
 import '../viewmodels/watchlist_viewmodel.dart';
-import '../views/details_view.dart';
 
 class PosterCard extends StatelessWidget {
   final String? posterPath;
@@ -34,59 +35,58 @@ class PosterCard extends StatelessWidget {
 
     final isAdded = vm.isInWatchlist(id);
 
-    final imageUrl =
-        'https://image.tmdb.org/t/p/w500$posterPath';
+    final imageUrl = 'https://image.tmdb.org/t/p/w500$posterPath';
 
     return GestureDetector(
-        onTap: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => DetailsView(item: item),
+      onTap: () {
+        context.pushNamed(
+          RouteNames.homeDetails,
+          pathParameters: {
+            'id': id.toString(),
+            'mediaType': mediaType,
+          },
+        );
+      },
+      child: Container(
+        width: 120,
+        margin: const EdgeInsets.only(right: 10),
+        child: Stack(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Image.network(
+                imageUrl,
+                height: 180,
+                width: 120,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Container(color: Colors.grey),
+              ),
             ),
-          );
-        },
-        child: Container(
-      width: 120,
-      margin: const EdgeInsets.only(right: 10),
-      child: Stack(
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: Image.network(
-              imageUrl,
-              height: 180,
-              width: 120,
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) =>
-                  Container(color: Colors.grey),
-            ),
-          ),
 
-          Positioned(
-            top: 5,
-            right: 5,
-            child: GestureDetector(
-              onTap: () {
-                vm.toggle(item);
-              },
-              child: Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: Colors.black54,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Icon(
-                  isAdded ? Icons.check : Icons.add,
-                  size: 18,
-                  color: isAdded ? Colors.green : Colors.white,
+            Positioned(
+              top: 5,
+              right: 5,
+              child: GestureDetector(
+                onTap: () {
+                  vm.toggle(item);
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    color: Colors.black54,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Icon(
+                    isAdded ? Icons.check : Icons.add,
+                    size: 18,
+                    color: isAdded ? Colors.green : Colors.white,
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
-        )
     );
   }
 }

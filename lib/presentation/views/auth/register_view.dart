@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../core/services/auth_service.dart';
 
 class RegisterView extends StatefulWidget {
@@ -154,7 +155,7 @@ class _RegisterViewState
                 const Text("Already have an account?"),
                 TextButton(
                   onPressed: () {
-                    Navigator.pop(context);
+                    context.pop(context);
                   },
                   child: const Text("Login"),
                 ),

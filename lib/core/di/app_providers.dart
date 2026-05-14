@@ -49,6 +49,9 @@ class AppProviders extends StatelessWidget {
 
     return MultiProvider(
       providers: [
+        // Expose concrete impls so the router can build DetailsViewModel
+        Provider<MovieRepositoryImpl>(create: (_) => movieRepository),
+        Provider<TvRepositoryImpl>(create: (_) => tvRepository),
         ChangeNotifierProvider(
           create: (_) => MovieViewModel(movieRepository),
         ),

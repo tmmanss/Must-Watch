@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/router/route_names.dart';
 import '../viewmodels/watchlist_viewmodel.dart';
-import '../views/details_view.dart';
 
 class WatchGrid extends StatelessWidget {
   const WatchGrid({super.key});
@@ -31,11 +32,12 @@ class WatchGrid extends StatelessWidget {
 
         return GestureDetector(
           onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => DetailsView(item: item),
-              ),
+            context.pushNamed(
+              RouteNames.profileDetails,
+              pathParameters: {
+                'id': item.id.toString(),
+                'mediaType': item.mediaType,
+              },
             );
           },
           onLongPress: () {

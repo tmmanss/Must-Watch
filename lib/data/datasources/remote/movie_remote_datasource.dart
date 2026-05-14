@@ -46,4 +46,11 @@ class MovieRemoteDataSource extends BaseRemoteDataSource {
           .toList();
     });
   }
+
+  Future<Map<String, dynamic>> getMovieDetail(int id) async {
+    return safeCall(() async {
+      final res = await dio.get('/movie/$id');
+      return res.data as Map<String, dynamic>;
+    });
+  }
 }

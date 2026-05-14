@@ -1,55 +1,27 @@
-import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../domain/repositories/auth_repository.dart';
+import 'base_viewmodel.dart';
 
-class AuthViewModel extends ChangeNotifier {
+class AuthViewModel extends BaseViewModel {
   final AuthRepository repository;
 
   AuthViewModel(this.repository);
 
-  bool isLoading = false;
-  String? error;
-
   User? get user => repository.currentUser;
 
-  Stream<User?> get authStateChanges =>
-      repository.authStateChanges;
+  Stream<User?> get authStateChanges => repository.authStateChanges;
 
-  Future<void> login(
-      String email,
-      String password,
-      ) async {
-    try {
-      isLoading = true;
-      error = null;
-      notifyListeners();
-
+  Future<void> login(String email, String password) async {
+    await execute(() async {
       await repository.login(email, password);
-    } on FirebaseAuthException catch (e) {
-      error = e.message;
-    } finally {
-      isLoading = false;
-      notifyListeners();
-    }
+    });
   }
 
-  Future<void> register(
-      String email,
-      String password,
-      ) async {
-    try {
-      isLoading = true;
-      error = null;
-      notifyListeners();
-
+  Future<void> register(String email, String password) async {
+    await execute(() async {
       await repository.register(email, password);
-    } on FirebaseAuthException catch (e) {
-      error = e.message;
-    } finally {
-      isLoading = false;
-      notifyListeners();
-    }
+    });
   }
 
   Future<void> logout() async {
