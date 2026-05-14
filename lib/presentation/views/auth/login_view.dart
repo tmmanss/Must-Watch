@@ -86,7 +86,14 @@ class _LoginViewState extends State<LoginView> {
   }
 
   Future<void> guestLogin() async {
-    await auth.signInAnonymously();
+    try {
+      setState(() => loading = true);
+      await auth.signInAnonymously();
+    } catch (e) {
+      setState(() => error = e.toString());
+    } finally {
+      if (mounted) setState(() => loading = false);
+    }
   }
 
   @override
@@ -219,7 +226,7 @@ class _LoginViewState extends State<LoginView> {
                   const SizedBox(height: 16),
 
                   TextButton(
-                    onPressed: guestLogin,
+                    onPressed: loading ? null : guestLogin,
                     child: const Text('Continue as Guest'),
                   ),
 

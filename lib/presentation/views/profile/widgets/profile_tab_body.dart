@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../widgets/watch_grid.dart';
+import 'watch_grid.dart';
 
 class ProfileTabBody extends StatelessWidget {
   const ProfileTabBody({super.key});

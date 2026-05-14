@@ -38,14 +38,11 @@ class _RegisterViewState
         password: passwordController.text.trim(),
         username: usernameController.text.trim(),
       );
-
     } catch (e) {
-      setState(() {
-        error = e.toString();
-      });
+      if (mounted) setState(() => error = e.toString());
+    } finally {
+      if (mounted) setState(() => loading = false);
     }
-
-    setState(() => loading = false);
   }
 
   @override

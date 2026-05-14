@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/router/route_names.dart';
-import '../viewmodels/watchlist_viewmodel.dart';
+import '../../../../core/router/route_names.dart';
+import '../../../viewmodels/watchlist_viewmodel.dart';
 
 class WatchGrid extends StatelessWidget {
   const WatchGrid({super.key});
