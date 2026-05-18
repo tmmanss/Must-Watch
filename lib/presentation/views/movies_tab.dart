@@ -37,18 +37,9 @@ class _MoviesTabState extends State<MoviesTab> {
       padding: const EdgeInsets.all(16),
       child: Column(
         children: [
-          MovieSection(
-            title: 'Trending',
-            movies: vm.trending,
-          ),
-          MovieSection(
-            title: 'Popular',
-            movies: vm.popular,
-          ),
-          MovieSection(
-            title: 'Top Rated',
-            movies: vm.topRated,
-          ),
+          MovieSection(title: 'Trending', movies: vm.trending),
+          MovieSection(title: 'Popular', movies: vm.popular),
+          MovieSection(title: 'Top Rated', movies: vm.topRated),
         ],
       ),
     );

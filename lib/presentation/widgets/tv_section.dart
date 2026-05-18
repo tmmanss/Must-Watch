@@ -6,20 +6,17 @@ class TvSection extends StatelessWidget {
   final String title;
   final List<TvModel> tvList;
 
-  const TvSection({
-    super.key,
-    required this.title,
-    required this.tvList,
-  });
+  const TvSection({super.key, required this.title, required this.tvList});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title,
-            style: const TextStyle(
-                fontSize: 20, fontWeight: FontWeight.bold)),
+        Text(
+          title,
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        ),
         const SizedBox(height: 10),
         SizedBox(
           height: 180,

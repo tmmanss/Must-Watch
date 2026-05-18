@@ -9,18 +9,12 @@ class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl(this.remote);
 
   @override
-  Future<UserCredential> login(
-      String email,
-      String password,
-      ) {
+  Future<UserCredential> login(String email, String password) {
     return remote.login(email, password);
   }
 
   @override
-  Future<UserCredential> register(
-      String email,
-      String password,
-      ) {
+  Future<UserCredential> register(String email, String password) {
     return remote.register(email, password);
   }
 
@@ -33,6 +27,5 @@ class AuthRepositoryImpl implements AuthRepository {
   User? get currentUser => remote.currentUser;
 
   @override
-  Stream<User?> get authStateChanges =>
-      remote.authStateChanges;
+  Stream<User?> get authStateChanges => remote.authStateChanges;
 }

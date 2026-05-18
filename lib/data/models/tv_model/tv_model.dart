@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'tv_model.freezed.dart';
+
 part 'tv_model.g.dart';
 
 @freezed

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 class MetaRow extends StatelessWidget {
   final String label;
   final String value;
+
   const MetaRow({super.key, required this.label, required this.value});
 
   @override
@@ -13,7 +14,10 @@ class MetaRow extends StatelessWidget {
         text: TextSpan(
           style: const TextStyle(fontSize: 13),
           children: [
-            TextSpan(text: '$label: ', style: const TextStyle(color: Colors.white38)),
+            TextSpan(
+              text: '$label: ',
+              style: const TextStyle(color: Colors.white38),
+            ),
             TextSpan(text: value),
           ],
         ),
@@ -24,6 +28,7 @@ class MetaRow extends StatelessWidget {
 
 class RatingBadge extends StatelessWidget {
   final double? voteAverage;
+
   const RatingBadge({super.key, this.voteAverage});
 
   @override
@@ -43,9 +48,16 @@ class RatingBadge extends StatelessWidget {
         const SizedBox(width: 4),
         Text(
           text,
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: color),
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+            color: color,
+          ),
         ),
-        const Text(' / 10', style: TextStyle(color: Colors.white38, fontSize: 13)),
+        const Text(
+          ' / 10',
+          style: TextStyle(color: Colors.white38, fontSize: 13),
+        ),
       ],
     );
   }

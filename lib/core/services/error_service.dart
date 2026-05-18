@@ -40,12 +40,10 @@ class ErrorService {
 
               ElevatedButton(
                 onPressed: () {
-                  Clipboard.setData(
-                    ClipboardData(text: error.details ?? ""),
-                  );
+                  Clipboard.setData(ClipboardData(text: error.details ?? ""));
                 },
                 child: const Text("Copy"),
-              )
+              ),
             ],
           ),
         );

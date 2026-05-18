@@ -10,9 +10,7 @@ class MediaDetail {
   final int? voteCount;
   final List<String> genres;
   final String? status;
-  // Movie-specific
-  final int? runtime; // minutes
-  // TV-specific
+  final int? runtime;
   final int? numberOfSeasons;
   final int? numberOfEpisodes;
   final String? lastAirDate;
@@ -35,18 +33,15 @@ class MediaDetail {
     this.lastAirDate,
   });
 
-  /// Convenience: year string extracted from the relevant date field
   String? get year {
     final date = releaseDate ?? lastAirDate;
     if (date == null || date.isEmpty) return null;
     return date.split('-').first;
   }
 
-  /// Formatted vote average, e.g. "7.8"
   String get ratingText =>
       voteAverage != null ? voteAverage!.toStringAsFixed(1) : '—';
 
-  /// Human-readable runtime for movies, e.g. "2h 15m"
   String? get runtimeText {
     if (runtime == null) return null;
     final h = runtime! ~/ 60;

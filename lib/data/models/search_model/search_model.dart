@@ -8,14 +8,14 @@ class SearchModel with _$SearchModel {
   const factory SearchModel({
     required int id,
 
-    String? title,        // movie
-    String? name,         // tv
+    String? title,
+    String? name,
 
     @JsonKey(name: 'poster_path')
     String? posterPath,
 
     @JsonKey(name: 'media_type')
-    required String mediaType, // movie / tv
+    required String mediaType,
 
     @JsonKey(name: 'release_date')
     String? releaseDate,

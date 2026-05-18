@@ -38,7 +38,8 @@ class ProfileFlexibleSpace extends StatelessWidget {
       clipBehavior: Clip.none,
       children: [
         Positioned.fill(child: ColoredBox(color: colors.surface)),
-        if (avatarOpacity > 0) _buildAvatar(colors, avatarRadius, avatarOpacity),
+        if (avatarOpacity > 0)
+          _buildAvatar(colors, avatarRadius, avatarOpacity),
         if (emailOpacity > 0) _buildEmail(context, colors, emailOpacity),
         _buildName(colors, nameTop, nameFontSize),
       ],
@@ -80,9 +81,9 @@ class ProfileFlexibleSpace extends StatelessWidget {
         child: Center(
           child: Text(
             email ?? '',
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: colors.onSurfaceVariant,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
           ),
         ),
       ),

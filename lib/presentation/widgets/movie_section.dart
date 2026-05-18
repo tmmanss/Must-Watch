@@ -6,20 +6,17 @@ class MovieSection extends StatelessWidget {
   final String title;
   final List<MovieModel> movies;
 
-  const MovieSection({
-    super.key,
-    required this.title,
-    required this.movies,
-  });
+  const MovieSection({super.key, required this.title, required this.movies});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title,
-            style: const TextStyle(
-                fontSize: 20, fontWeight: FontWeight.bold)),
+        Text(
+          title,
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        ),
         const SizedBox(height: 10),
         SizedBox(
           height: 180,

@@ -1,5 +1,3 @@
-// lib/data/repositories/review_repository.dart
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../domain/entities/review_model.dart';
 
@@ -17,12 +15,16 @@ class ReviewRepository {
     return _comments(movieId)
         .orderBy('createdAt', descending: true)
         .snapshots()
-        .map((snapshot) => snapshot.docs
-            .map((doc) => ReviewModel.fromMap(
+        .map(
+          (snapshot) => snapshot.docs
+              .map(
+                (doc) => ReviewModel.fromMap(
                   doc.data() as Map<String, dynamic>,
                   doc.id,
-                ))
-            .toList());
+                ),
+              )
+              .toList(),
+        );
   }
 
   Future<void> addReview(int movieId, ReviewModel review) async {
@@ -39,9 +41,8 @@ class ReviewRepository {
     String newText,
     int newRating,
   ) async {
-    await _comments(movieId).doc(reviewId).update({
-      'text': newText,
-      'rating': newRating,
-    });
+    await _comments(
+      movieId,
+    ).doc(reviewId).update({'text': newText, 'rating': newRating});
   }
 }

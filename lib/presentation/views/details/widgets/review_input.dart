@@ -26,7 +26,7 @@ class ReviewInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final user = AuthService().currentUser;
-    final isGuest = user == null || user.isAnonymous; // ← проверяем и анонимных
+    final isGuest = user == null || user.isAnonymous;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -40,8 +40,14 @@ class ReviewInput extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Text('Your rating: ', style: TextStyle(color: Colors.white70, fontSize: 13)),
-              StarRatingInput(rating: selectedRating, onChanged: onRatingChanged),
+              const Text(
+                'Your rating: ',
+                style: TextStyle(color: Colors.white70, fontSize: 13),
+              ),
+              StarRatingInput(
+                rating: selectedRating,
+                onChanged: onRatingChanged,
+              ),
             ],
           ),
           const SizedBox(height: 8),
@@ -55,9 +61,7 @@ class ReviewInput extends StatelessWidget {
                     border: InputBorder.none,
                   ),
                   maxLines: null,
-                  onTap: isGuest
-                      ? () => AuthRequiredSheet.show(context) // ← тап на поле тоже показывает sheet
-                      : null,
+                  onTap: isGuest ? () => AuthRequiredSheet.show(context) : null,
                   readOnly: isGuest,
                 ),
               ),

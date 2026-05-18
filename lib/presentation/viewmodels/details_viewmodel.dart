@@ -7,10 +7,7 @@ class DetailsViewModel extends BaseViewModel {
   final MovieRepository movieRepository;
   final TvRepository tvRepository;
 
-  DetailsViewModel({
-    required this.movieRepository,
-    required this.tvRepository,
-  });
+  DetailsViewModel({required this.movieRepository, required this.tvRepository});
 
   MediaDetail? detail;
 

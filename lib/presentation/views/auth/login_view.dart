@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:what_to_watch/presentation/views/auth/register_view.dart';
 
 import '../../../core/router/route_names.dart';
 import '../../../core/services/auth_service.dart';

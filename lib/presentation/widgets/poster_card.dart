@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:what_to_watch/domain/entities/media_info.dart';
 import '../../core/router/route_names.dart';
-import '../../domain/entities/watch_item.dart';
 import '../viewmodels/watchlist_viewmodel.dart';
+import 'media_status_sheet.dart';
 
 class PosterCard extends StatelessWidget {
   final String? posterPath;
@@ -25,28 +26,23 @@ class PosterCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final vm = context.watch<WatchlistViewModel>();
 
-    final item = WatchItem(
+    final item = MediaInfo(
       id: id,
       title: title,
       posterPath: posterPath,
       mediaType: mediaType,
       year: year,
+      addedAt: DateTime.now(),
+      updatedAt: DateTime.now(),
     );
 
     final isAdded = vm.isInWatchlist(id);
 
-    final imageUrl = 'https://image.tmdb.org/t/p/w500$posterPath';
-
     return GestureDetector(
-      onTap: () {
-        context.pushNamed(
-          RouteNames.homeDetails,
-          pathParameters: {
-            'id': id.toString(),
-            'mediaType': mediaType,
-          },
-        );
-      },
+      onTap: () => context.pushNamed(
+        RouteNames.homeDetails,
+        pathParameters: {'id': id.toString(), 'mediaType': mediaType},
+      ),
       child: Container(
         width: 120,
         margin: const EdgeInsets.only(right: 10),
@@ -55,7 +51,7 @@ class PosterCard extends StatelessWidget {
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
               child: Image.network(
-                imageUrl,
+                'https://image.tmdb.org/t/p/w500$posterPath',
                 height: 180,
                 width: 120,
                 fit: BoxFit.cover,
@@ -67,9 +63,7 @@ class PosterCard extends StatelessWidget {
               top: 5,
               right: 5,
               child: GestureDetector(
-                onTap: () {
-                  vm.toggle(item);
-                },
+                onTap: () => WatchStatusSheet.show(context, vm: vm, item: item),
                 child: Container(
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(

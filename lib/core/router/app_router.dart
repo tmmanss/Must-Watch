@@ -24,7 +24,6 @@ class AppRouter {
   static final _shellNavigatorSearchKey = GlobalKey<NavigatorState>();
   static final _shellNavigatorProfileKey = GlobalKey<NavigatorState>();
 
-
   static final authNotifier = AuthNotifier();
 
   static GoRoute _buildDetailsRoute(String routeName) => GoRoute(
@@ -38,10 +37,8 @@ class AppRouter {
       final tvRepo = context.read<TvRepositoryImpl>();
 
       return ChangeNotifierProvider(
-        create: (_) => DetailsViewModel(
-          movieRepository: movieRepo,
-          tvRepository: tvRepo,
-        ),
+        create: (_) =>
+            DetailsViewModel(movieRepository: movieRepo, tvRepository: tvRepo),
         child: DetailsView(id: id, mediaType: mediaType),
       );
     },
@@ -50,14 +47,13 @@ class AppRouter {
   static late final GoRouter router = GoRouter(
     navigatorKey: _rootNavigatorKey,
     initialLocation: RoutePaths.home,
-    refreshListenable: authNotifier, // ← ключевое исправление
+    refreshListenable: authNotifier,
 
     redirect: (context, state) {
       final user = authNotifier.currentUser;
       final loc = state.matchedLocation;
 
-      final isAuthRoute =
-          loc == RoutePaths.login || loc == RoutePaths.register;
+      final isAuthRoute = loc == RoutePaths.login || loc == RoutePaths.register;
 
       if (user == null && !isAuthRoute) return RoutePaths.login;
       if (user != null && isAuthRoute) return RoutePaths.home;

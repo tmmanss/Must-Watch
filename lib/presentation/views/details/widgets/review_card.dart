@@ -102,10 +102,19 @@ class ReviewCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(review.user, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                    Text(
+                      review.user,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
+                      ),
+                    ),
                     Text(
                       timeago.format(review.createdAt),
-                      style: const TextStyle(color: Colors.white38, fontSize: 11),
+                      style: const TextStyle(
+                        color: Colors.white38,
+                        fontSize: 11,
+                      ),
                     ),
                   ],
                 ),
@@ -124,7 +133,11 @@ class ReviewCard extends StatelessWidget {
                   onPressed: () => _editReview(context),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.delete, size: 18, color: Colors.white54),
+                  icon: const Icon(
+                    Icons.delete,
+                    size: 18,
+                    color: Colors.white54,
+                  ),
                   onPressed: () => reviewVM.deleteReview(itemId, review.id),
                 ),
               ],

@@ -5,10 +5,10 @@ class DioClient {
   final Dio dio;
 
   DioClient()
-      : dio = Dio(BaseOptions(
-    baseUrl: ApiConstants.baseUrl,
-    queryParameters: {
-      'api_key': ApiConstants.apiKey,
-    },
-  ));
+    : dio = Dio(
+        BaseOptions(
+          baseUrl: ApiConstants.baseUrl,
+          queryParameters: {'api_key': ApiConstants.apiKey},
+        ),
+      );
 }

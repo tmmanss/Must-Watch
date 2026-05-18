@@ -35,7 +35,6 @@ class SearchFilterBar extends StatelessWidget {
 
         const SizedBox(height: 10),
 
-        // 🎭 Genres (упрощённо)
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(

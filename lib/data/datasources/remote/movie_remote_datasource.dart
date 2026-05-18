@@ -37,9 +37,7 @@ class MovieRemoteDataSource extends BaseRemoteDataSource {
     return safeCall(() async {
       final res = await dio.get(
         '/search/movie',
-        queryParameters: {
-          'query': query,
-        },
+        queryParameters: {'query': query},
       );
       return (res.data['results'] as List)
           .map((e) => MovieModel.fromJson(e))

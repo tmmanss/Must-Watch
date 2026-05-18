@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:what_to_watch/presentation/viewmodels/watchlist_viewmodel.dart';
-import 'package:what_to_watch/domain/entities/watch_item.dart';
+import 'package:what_to_watch/domain/entities/media_info.dart';
 
 void main() {
   late WatchlistViewModel vm;

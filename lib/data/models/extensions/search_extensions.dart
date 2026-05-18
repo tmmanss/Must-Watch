@@ -1,4 +1,3 @@
-
 import '../search_model/search_model.dart';
 
 extension SearchX on SearchModel {
@@ -11,9 +10,7 @@ extension SearchX on SearchModel {
       return releaseDate?.split('-').first ?? '';
     } else {
       final start = firstAirDate?.split('-').first ?? '';
-      final end = lastAirDate != null
-          ? lastAirDate!.split('-').first
-          : 'Now';
+      final end = lastAirDate != null ? lastAirDate!.split('-').first : 'Now';
       return '$start - $end';
     }
   }

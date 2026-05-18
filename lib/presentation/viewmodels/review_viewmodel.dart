@@ -12,12 +12,12 @@ class ReviewViewModel extends BaseViewModel {
   }
 
   Future<void> addReview(
-      String userId,
-      int movieId,
-      String text,
-      String user,
-      int rating,
-      ) async {
+    String userId,
+    int movieId,
+    String text,
+    String user,
+    int rating,
+  ) async {
     await execute(() async {
       final review = ReviewModel(
         id: '',
@@ -39,11 +39,11 @@ class ReviewViewModel extends BaseViewModel {
   }
 
   Future<void> updateReview(
-      int movieId,
-      String reviewId,
-      String text,
-      int rating,
-      ) async {
+    int movieId,
+    String reviewId,
+    String text,
+    int rating,
+  ) async {
     await execute(() async {
       await _repository.updateReview(movieId, reviewId, text, rating);
     });

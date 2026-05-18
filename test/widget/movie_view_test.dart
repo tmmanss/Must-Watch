@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:provider/provider.dart';
 import 'package:what_to_watch/domain/entities/media_detail.dart';
-import 'package:what_to_watch/domain/entities/watch_item.dart';
+import 'package:what_to_watch/domain/entities/media_info.dart';
 
 import 'package:what_to_watch/domain/repositories/movie_repository.dart';
 import 'package:what_to_watch/presentation/viewmodels/movie_viewmodel.dart';

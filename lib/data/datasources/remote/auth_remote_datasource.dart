@@ -5,20 +5,14 @@ class AuthRemoteDataSource {
 
   AuthRemoteDataSource(this.auth);
 
-  Future<UserCredential> login(
-      String email,
-      String password,
-      ) async {
+  Future<UserCredential> login(String email, String password) async {
     return await auth.signInWithEmailAndPassword(
       email: email,
       password: password,
     );
   }
 
-  Future<UserCredential> register(
-      String email,
-      String password,
-      ) async {
+  Future<UserCredential> register(String email, String password) async {
     return await auth.createUserWithEmailAndPassword(
       email: email,
       password: password,
@@ -31,6 +25,5 @@ class AuthRemoteDataSource {
 
   User? get currentUser => auth.currentUser;
 
-  Stream<User?> get authStateChanges =>
-      auth.authStateChanges();
+  Stream<User?> get authStateChanges => auth.authStateChanges();
 }

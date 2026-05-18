@@ -4,16 +4,12 @@ import 'package:go_router/go_router.dart';
 class MainShell extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
 
-  const MainShell({
-    super.key,
-    required this.navigationShell,
-  });
+  const MainShell({super.key, required this.navigationShell});
 
   void _onTap(int index) {
     navigationShell.goBranch(
       index,
-      initialLocation:
-      index == navigationShell.currentIndex,
+      initialLocation: index == navigationShell.currentIndex,
     );
   }
 
@@ -23,8 +19,7 @@ class MainShell extends StatelessWidget {
       body: navigationShell,
 
       bottomNavigationBar: NavigationBar(
-        selectedIndex:
-        navigationShell.currentIndex,
+        selectedIndex: navigationShell.currentIndex,
 
         onDestinationSelected: _onTap,
 

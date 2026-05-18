@@ -11,6 +11,7 @@ class SearchViewModel extends BaseViewModel {
   SearchViewModel(this.repository);
 
   final _controller = StreamController<List<SearchModel>>.broadcast();
+
   Stream<List<SearchModel>> get stream => _controller.stream;
 
   Future<void> search(String query) async {
@@ -30,10 +31,10 @@ class SearchViewModel extends BaseViewModel {
   }
 
   List<SearchModel> applyFilter(
-      List<SearchModel> items,
-      String mediaType,
-      String genre,
-      ) {
+    List<SearchModel> items,
+    String mediaType,
+    String genre,
+  ) {
     return items.where((item) {
       final typeMatch = mediaType == 'all' || item.mediaType == mediaType;
       final genreMatch = _matchGenre(item, genre);

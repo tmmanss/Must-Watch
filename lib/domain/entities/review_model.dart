@@ -1,5 +1,3 @@
-// lib/domain/entities/review_model.dart
-
 class ReviewModel {
   final String id;
   final String userId;

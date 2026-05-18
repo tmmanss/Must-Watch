@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../data/models/search_model/search_model.dart';
-import '../../domain/entities/watch_item.dart';
-import '../viewmodels/watchlist_viewmodel.dart';
+import 'package:what_to_watch/domain/entities/media_info.dart';
 import '../../data/models/extensions/search_extensions.dart';
+import '../../data/models/search_model/search_model.dart';
+import '../viewmodels/watchlist_viewmodel.dart';
+import 'media_status_sheet.dart';
 
 class SearchItem extends StatelessWidget {
   final SearchModel item;
@@ -14,17 +15,15 @@ class SearchItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final vm = context.watch<WatchlistViewModel>();
 
-    // 👉 API → WatchItem (переводим модель)
-    final watchItem = WatchItem(
+    final watchItem = MediaInfo(
       id: item.id,
       title: item.displayTitle,
       posterPath: item.posterPath,
       mediaType: item.mediaType,
       year: item.yearText,
+      addedAt: DateTime.now(),
+      updatedAt: DateTime.now(),
     );
-
-    final imageUrl =
-        'https://image.tmdb.org/t/p/w200${item.posterPath}';
 
     final isAdded = vm.isInWatchlist(item.id);
 
@@ -32,11 +31,10 @@ class SearchItem extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
-          // 🖼 Poster
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
             child: Image.network(
-              imageUrl,
+              'https://image.tmdb.org/t/p/w200${item.posterPath}',
               width: 60,
               height: 90,
               fit: BoxFit.cover,
@@ -47,7 +45,6 @@ class SearchItem extends StatelessWidget {
 
           const SizedBox(width: 12),
 
-          // 📄 Info
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,9 +56,7 @@ class SearchItem extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-
                 const SizedBox(height: 4),
-
                 Row(
                   children: [
                     Text(item.mediaLabel),
@@ -75,15 +70,13 @@ class SearchItem extends StatelessWidget {
             ),
           ),
 
-          // ❤️ Watchlist button
           IconButton(
             icon: Icon(
               isAdded ? Icons.check : Icons.add,
               color: isAdded ? Colors.green : null,
             ),
-            onPressed: () {
-              vm.toggle(watchItem);
-            },
+            onPressed: () =>
+                WatchStatusSheet.show(context, vm: vm, item: watchItem),
           ),
         ],
       ),

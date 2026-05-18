@@ -6,7 +6,11 @@ class StarRatingInput extends StatelessWidget {
   final int rating;
   final ValueChanged<int> onChanged;
 
-  const StarRatingInput({super.key, required this.rating, required this.onChanged});
+  const StarRatingInput({
+    super.key,
+    required this.rating,
+    required this.onChanged,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -20,14 +24,14 @@ class StarRatingInput extends StatelessWidget {
         return GestureDetector(
           onTap: () {
             if (isGuest) {
-              AuthRequiredSheet.show(context); // ← показываем sheet
+              AuthRequiredSheet.show(context);
               return;
             }
             onChanged(star);
           },
           child: Icon(
             star <= rating ? Icons.star : Icons.star_border,
-            color: isGuest ? Colors.white24 : Colors.amber, // ← серые если гость
+            color: isGuest ? Colors.white24 : Colors.amber,
             size: 24,
           ),
         );
@@ -38,6 +42,7 @@ class StarRatingInput extends StatelessWidget {
 
 class StarRatingDisplay extends StatelessWidget {
   final int rating;
+
   const StarRatingDisplay({super.key, required this.rating});
 
   @override

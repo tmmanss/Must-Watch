@@ -7,6 +7,7 @@ class AuthNotifier extends ChangeNotifier {
   late final StreamSubscription<User?> _sub;
 
   User? _user;
+
   User? get currentUser => _user;
 
   AuthNotifier() {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'watch_grid.dart';
+import 'watched_grid.dart';
 
 class ProfileTabBody extends StatelessWidget {
   const ProfileTabBody({super.key});
@@ -9,7 +10,7 @@ class ProfileTabBody extends StatelessWidget {
     return const TabBarView(
       children: [
         WatchGrid(),
-        Center(child: Text('Watched — coming soon')),
+        WatchedGrid(),
         Center(child: Text('Lists — coming soon')),
       ],
     );

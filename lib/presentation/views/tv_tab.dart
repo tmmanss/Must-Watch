@@ -29,18 +29,9 @@ class _TvTabState extends State<TvTab> {
       padding: const EdgeInsets.all(16),
       child: Column(
         children: [
-          TvSection(
-            title: 'Trending',
-            tvList: vm.trending,
-          ),
-          TvSection(
-            title: 'Popular',
-            tvList: vm.popular,
-          ),
-          TvSection(
-            title: 'Top Rated',
-            tvList: vm.topRated,
-          ),
+          TvSection(title: 'Trending', tvList: vm.trending),
+          TvSection(title: 'Popular', tvList: vm.popular),
+          TvSection(title: 'Top Rated', tvList: vm.topRated),
         ],
       ),
     );

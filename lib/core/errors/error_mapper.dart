@@ -5,10 +5,7 @@ class ErrorMapper {
   static AppError map(Object e) {
     if (e is DioException) {
       if (e.type == DioExceptionType.connectionError) {
-        return AppError(
-          message: "No internet connection",
-          details: e.message,
-        );
+        return AppError(message: "No internet connection", details: e.message);
       }
 
       if (e.response?.statusCode == 401) {
@@ -19,20 +16,12 @@ class ErrorMapper {
       }
 
       if (e.response?.statusCode == 404) {
-        return AppError(
-          message: "Data not found",
-        );
+        return AppError(message: "Data not found");
       }
 
-      return AppError(
-        message: "Network error",
-        details: e.message,
-      );
+      return AppError(message: "Network error", details: e.message);
     }
 
-    return AppError(
-      message: "Unexpected error",
-      details: e.toString(),
-    );
+    return AppError(message: "Unexpected error", details: e.toString());
   }
 }

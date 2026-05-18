@@ -19,12 +19,7 @@ class HomeView extends StatelessWidget {
             ],
           ),
         ),
-        body: const TabBarView(
-          children: [
-            MoviesTab(),
-            TvTab(),
-          ],
-        ),
+        body: const TabBarView(children: [MoviesTab(), TvTab()]),
       ),
     );
   }

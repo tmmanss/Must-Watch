@@ -11,6 +11,4 @@ class SearchRepositoryImpl implements SearchRepository {
   Future<List<SearchModel>> searchMulti(String query) {
     return remoteDataSource.searchMulti(query);
   }
-
-
 }
